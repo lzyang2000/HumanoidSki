@@ -1,0 +1,6 @@
+Unitree H2 MJCF (h2.xml) and meshes (assets/*.stl).
+
+Source: unitreerobotics/unitree_rl_mjlab, src/assets/robots/unitree_h2/xmls/,
+commit 1425b15f73bd4095f0df53709d7c389c3eb9e790 (main, 2026-04-13).
+Copied unmodified on 2026-11-05. License: Apache-2.0 (LICENSE, the upstream
+LICENCE file; upstream has no NOTICE file).

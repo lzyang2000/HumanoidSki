@@ -1,0 +1,11 @@
+Booster Robotics T2 (31 DOF)
+
+The 33 mesh files in assets/ are unchanged from BoosterRobotics/booster_assets
+at 12a97516f57469078707afb587a5f84c1cb110d1.
+https://github.com/BoosterRobotics/booster_assets
+
+The T2 model was supplied through UniMorph at
+1638c377ec4a8d764a39b92dd19632a3d1768d40. The header in t2.xml describes
+the adaptations to the Booster MJCF for mjlab.
+
+The vendor's BSD 3-Clause license is reproduced in LICENSE.

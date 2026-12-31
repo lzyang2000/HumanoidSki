@@ -1,0 +1,83 @@
+[build-system]
+requires = ["uv_build>=0.10.11,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "humanoid-skiing"
+version = "0.1.0"
+description = "Depth-conditioned humanoid skiing with mjlab and MuJoCo 4"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "mjlab",
+  "mujoco-core[rendering]==4.2.0",
+  "mujoco-warp==4.2.0",
+  "warp-lang==1.20.1",
+  "torch==2.14.0",
+  "numpy",
+  "scipy",
+  "glfw",
+  "imageio-ffmpeg",
+  "pillow",
+]
+
+[project.optional-dependencies]
+cpu = ["torch==2.14.0", "warp-lang==1.20.1"]
+cu126 = ["torch==2.14.0", "warp-lang==1.20.1+cu12"]
+cu130 = ["torch==2.14.0", "warp-lang==1.20.1"]
+
+[project.scripts]
+ski = "skiing.cli:main"
+
+[tool.uv.build-backend]
+module-name = "skiing"
+source-include = ["scripts/*.sh", "tests/*.py", "uv.lock"]
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.17", "ty>=0.0.101"]
+
+[tool.uv]
+conflicts = [[{extra = "cpu"}, {extra = "cu126"}, {extra = "cu130"}]]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+mjlab = { git = "https://github.com/mujocolab/mjlab.git", rev = "ee7df0329cac999e9dec69415ee2346151fc9be9" }
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu126", extra = "cu126" },
+  { index = "pytorch-cu130", extra = "cu130" },
+]
+warp-lang = [
+  { index = "nvidia", extra = "cpu" },
+  { url = "https://github.com/NVIDIA/warp/releases/download/v1.20.1/warp_lang-1.20.1%2Bcu12-py3-none-manylinux_2_28_x86_64.whl", extra = "cu126" },
+  { index = "nvidia", extra = "cu130" },
+]
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com/"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: runs the full mjlab environment on a CUDA GPU"]
+
+[tool.ty.src]
+include = ["src", "tests"]

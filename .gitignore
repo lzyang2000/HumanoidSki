@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+dist/
+outputs/
+*.mp4
+MUJOCO_LOG.TXT
+*.egg-info/
